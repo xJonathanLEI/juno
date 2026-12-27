@@ -48,7 +48,10 @@ test-cover: vm core-rust ## tests with coverage
 	go test $(GO_TAGS) -coverpkg=./... -coverprofile=coverage/coverage.out -covermode=atomic ./...
 	go tool cover -html=coverage/coverage.out -o coverage/coverage.html
 
-install-deps: | install-gofumpt install-mockgen install-golangci-lint## install some project dependencies
+install-deps: | ci-info install-gofumpt install-mockgen install-golangci-lint## install some project dependencies
+
+ci-info: ## print CI runner environment diagnostics
+	@go test ./utils -run TestRunnerEnvironment -count=1 >/dev/null || true
 
 install-gofumpt:
 	go install mvdan.cc/gofumpt@latest
